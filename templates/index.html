@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FoodShield AI — Know What's Inside Your Food Before You Buy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Main App CSS -->
+  <link rel="stylesheet" href="/static/css/style.css?v=20261213r4" />
+</head>
+<body>
+  <!-- Top Navigation Bar (Logo left, Nav links centered, clean right) -->
+  <div class="desktop-top-bar">
+    <div class="desktop-brand" onclick="App.navigate('home')">
+      <span class="mini-shield-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L4 5v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V5l-8-3z"/><path d="M9 12c1.5-2.5 4.5-3.5 6.5-3.5 0 2.5-1 5.5-3.5 6.5-1.5.5-3-1-3-3z"/></svg>
+      </span>
+      <span>FoodShield AI</span>
+    </div>
+    <nav class="desktop-links" aria-label="Top Navigation">
+      <button type="button" data-top-nav="home" onclick="App.navigate('home')">Home</button>
+      <button type="button" data-top-nav="scan" onclick="App.navigate('scan')">Scanner</button>
+      <button type="button" data-top-nav="compare" onclick="App.navigate('compare')">Compare</button>
+      <button type="button" data-top-nav="ingredients" onclick="App.navigate('ingredients')">Ingredient Insights</button>
+      <button type="button" data-top-nav="health-risks" onclick="App.navigate('health-risks')">Health Risks</button>
+      <button type="button" data-top-nav="dashboard" onclick="App.navigate('dashboard')">Dashboard</button>
+    </nav>
+    <div class="desktop-top-spacer" aria-hidden="true"></div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div id="app-shell" class="app-shell">
+    <!-- Toast Notification -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- ==================== SCREEN 1: HOME ==================== -->
+    <section id="screen-home" class="screen active">
+      <header class="app-header home-header">
+        <div class="brand-lockup" onclick="App.navigate('dashboard')">
+          <div class="brand-shield-icon">
+            <svg viewBox="0 0 36 36" fill="none">
+              <path d="M18 3L5 8.5V17.5C5 25.8 10.5 32.5 18 34.5C25.5 32.5 31 25.8 31 17.5V8.5L18 3Z" fill="#169B47"/>
+              <path d="M12.5 18.5C12.5 14 16.5 11.2 22.5 11.2C22.5 17 19.5 21.5 14.5 22.2C13.3 20.8 12.5 19.8 12.5 18.5Z" fill="#FFFFFF"/>
+              <path d="M13 21.8C15.5 19 18 16.8 20.5 14.5" stroke="#169B47" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">FoodShield AI</div>
+            <div class="brand-tagline">Eat Safe. Live Healthy.</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="icon-circle-btn" title="Dashboard & Profile" onclick="App.navigate('dashboard')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </button>
+          <button type="button" class="icon-circle-btn bell-btn" title="Notifications & Alerts" onclick="Notifications.toggle()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="home-notif-badge" class="notif-count-badge hidden">0</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="screen-body">
+        <!-- Hero Banner Card -->
+        <div class="hero-card">
+          <div class="hero-content">
+            <h1>Know What's Inside Your Food Before You Buy.</h1>
+            <p class="hero-sub">Scan • Analyse • Compare • Stay Safe</p>
+            <div class="hero-buttons">
+              <button type="button" class="btn-primary-pill" onclick="App.navigate('scan')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                <span>Scan Product</span>
+              </button>
+              <button type="button" class="btn-outline-pill" onclick="App.navigate('health-risks')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span>Health Risks</span>
+              </button>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <img src="/static/img/hero_basket.png" alt="Fresh produce basket" class="hero-basket-img" onerror="this.style.display='none'" />
+            <div class="hero-shield-badge">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V5l-8-3z" fill="#169B47"/><path d="M9 12l2 2 4-4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Our Features 2x2 Grid -->
+        <div class="section-header">
+          <h2>Our Features</h2>
+        </div>
+        <div class="features-grid">
+          <button type="button" class="feature-card pastel-mint" onclick="App.navigate('scan')">
+            <div class="feature-icon-wrap teal-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            </div>
+            <span>OCR Scanner</span>
+          </button>
+
+          <button type="button" class="feature-card pastel-lavender" onclick="App.openLatestAnalysis()">
+            <div class="feature-icon-wrap purple-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="3" height="10" rx="1"/><rect x="10.5" y="5" width="3" height="15" rx="1"/><rect x="17" y="13" width="3" height="7" rx="1"/></svg>
+            </div>
+            <span>Food Analysis</span>
+          </button>
+
+          <button type="button" class="feature-card pastel-yellow" onclick="App.navigate('compare')">
+            <div class="feature-icon-wrap amber-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M3 14l2-7 2 7a2 2 0 0 1-4 0z"/><path d="M17 14l2-7 2 7a2 2 0 0 1-4 0z"/></svg>
+            </div>
+            <span>Compare Products</span>
+          </button>
+
+          <button type="button" class="feature-card pastel-green" onclick="App.navigate('ingredients')">
+            <div class="feature-icon-wrap green-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            </div>
+            <span>Ingredient Insights</span>
+          </button>
+        </div>
+
+        <!-- Your Activity (real scans & comparisons) -->
+        <div class="section-header" style="margin-top: 18px;">
+          <h2>Your Activity</h2>
+          <button type="button" class="link-btn" onclick="App.navigate('dashboard')">View All &gt;</button>
+        </div>
+        <div class="activity-stats-3" style="margin-bottom: 16px;">
+          <div class="stat-pill-card stat-blue">
+            <div class="stat-num" id="home-stat-scans">0</div>
+            <div class="stat-label">Total Scans</div>
+          </div>
+          <div class="stat-pill-card stat-amber">
+            <div class="stat-num" id="home-stat-avg">-</div>
+            <div class="stat-label">Average Rating</div>
+          </div>
+          <div class="stat-pill-card stat-green">
+            <div class="stat-num" id="home-stat-comparisons">0</div>
+            <div class="stat-label">Comparisons</div>
+          </div>
+        </div>
+
+        <!-- Food Safety Insights (computed from real scans) -->
+        <div class="section-header">
+          <h2>Food Safety Insights</h2>
+        </div>
+        <div id="home-insights-container" style="margin-bottom: 16px;"></div>
+
+        <!-- Recent Scans & Comparisons Tabs -->
+        <div class="section-header">
+          <h2>Recent Activity</h2>
+          <button type="button" class="link-btn" onclick="App.navigate('dashboard')">Dashboard &gt;</button>
+        </div>
+        <div id="home-history-tabs" class="dash-subtabs">
+          <button type="button" class="subtab active" onclick="Home.switchTab('scans', this)">Recent Scans</button>
+          <button type="button" class="subtab" onclick="Home.switchTab('comparisons', this)">Comparisons</button>
+        </div>
+        <div id="home-recent-scans" class="recent-scans-list">
+          <div class="empty-mini-card">
+            <span>Loading recent activity...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: PRODUCT SCANNER ==================== -->
+    <section id="screen-scan" class="screen">
+      <header class="app-header">
+        <button type="button" class="back-btn" onclick="App.goBack()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        </button>
+        <h1 class="header-title">Product Scanner</h1>
+        <div class="header-shield-sm">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V5l-8-3z" fill="#169B47"/><path d="M9 13c0-3 2.5-4.8 6.2-4.8 0 3.6-1.8 6.4-4.8 6.8-.9-.7-1.4-1.3-1.4-2z" fill="#fff"/></svg>
+        </div>
+      </header>
+
+      <div class="scanner-layout">
+        <!-- Viewfinder Area -->
+        <div class="viewfinder-box" id="scanner-viewfinder">
+          <video id="camera-video" class="camera-feed hidden" autoplay playsinline muted></video>
+          <img id="viewfinder-preview" class="viewfinder-preview hidden" alt="Uploaded packet preview" />
+          <div id="viewfinder-placeholder" class="viewfinder-placeholder">
+            <div class="vf-icon-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <p>Upload front &amp; back packet photos or start live camera</p>
+            <button type="button" class="btn-camera-start" id="toggle-camera-btn" onclick="Scanner.toggleCamera()">
+              Enable Camera Capture
+            </button>
+          </div>
+          <!-- Bright green corner scan brackets -->
+          <div class="scan-frame-overlay">
+            <span class="corner tl"></span>
+            <span class="corner tr"></span>
+            <span class="corner bl"></span>
+            <span class="corner br"></span>
+            <div class="scan-laser"></div>
+          </div>
+          <button type="button" id="capture-frame-btn" class="capture-shutter-btn hidden" onclick="Scanner.captureCameraFrame()">
+            Capture Photo
+          </button>
+        </div>
+
+        <!-- Uploaded Packet Images Preview Strip -->
+        <div id="uploaded-images-tray" class="uploaded-tray hidden"></div>
+
+        <!-- Dark Green Scanner Control Sheet (matches reference Screen 2) -->
+        <div class="scanner-control-sheet">
+          <div class="sheet-heading">Scan Barcode or Upload Image</div>
+
+          <div class="upload-pair-row">
+            <button type="button" class="upload-white-btn" onclick="Scanner.triggerFileInput('front')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span>Upload Front</span>
+            </button>
+            <button type="button" class="upload-white-btn" onclick="Scanner.triggerFileInput('back')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
+              <span>Upload Back</span>
+            </button>
+          </div>
+
+          <div class="or-divider"><span>or</span></div>
+
+          <button type="button" class="scan-barcode-pill" onclick="Scanner.openBarcodePanel()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5v14M7 5v14M10 5v14M15 5v14M18 5v14M21 5v14"/></svg>
+            <span>Scan Barcode</span>
+          </button>
+
+          <!-- Barcode Input & Lookup Drawer -->
+          <div id="barcode-panel" class="barcode-panel hidden">
+            <div class="barcode-input-row">
+              <input type="text" id="barcode-input" placeholder="Enter or scan barcode (e.g. 3017620422003)" inputmode="numeric" onkeyup="if(event.key==='Enter') Scanner.lookupBarcode()" />
+              <button type="button" class="btn-barcode-lookup" onclick="Scanner.lookupBarcode()">Lookup</button>
+            </div>
+            <div class="barcode-btn-row">
+              <button type="button" class="btn-barcode-cam" onclick="Scanner.startLiveBarcodeScan()">Live Camera Barcode Scan</button>
+              <button type="button" class="btn-barcode-close" onclick="Scanner.closeBarcodePanel()">Close</button>
+            </div>
+            <div id="barcode-status-msg" class="barcode-status"></div>
+            <div id="barcode-detected-card" class="barcode-detected-card hidden"></div>
+          </div>
+
+          <div class="scanner-tip-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+            <span>Tip: Ensure the barcode and back nutrition label are clearly visible</span>
+          </div>
+
+          <button type="button" id="run-ocr-btn" class="btn-analyse-submit" onclick="Scanner.submitForAnalysis()">
+            Analyse Uploaded Packet(s)
+          </button>
+        </div>
+
+        <!-- Hidden File Inputs -->
+        <input type="file" id="input-front-files" accept=".jpg,.jpeg,.png,.webp,image/*" multiple class="hidden" onchange="Scanner.handleFilesSelected(event, 'front')" />
+        <input type="file" id="input-back-files" accept=".jpg,.jpeg,.png,.webp,image/*" multiple class="hidden" onchange="Scanner.handleFilesSelected(event, 'back')" />
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: ANALYSIS RESULT ==================== -->
+    <section id="screen-analysis" class="screen">
+      <header class="app-header">
+        <button type="button" class="back-btn" onclick="App.goBack()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        </button>
+        <h1 class="header-title">Analysis Result</h1>
+        <button type="button" class="icon-plain-btn" title="Copy Analysis Summary" onclick="Analysis.shareResult()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </button>
+      </header>
+
+      <div id="analysis-content" class="screen-body">
+        <div class="empty-state-card">
+          <h3>No Product Selected</h3>
+          <p>Scan a food packet first to view OCR-extracted nutrition facts, AI consumer analysis, and the FoodShield star rating.</p>
+          <button type="button" class="btn-primary-pill" onclick="App.navigate('scan')">Go to Product Scanner</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: PRODUCT COMPARISON ==================== -->
+    <section id="screen-compare" class="screen">
+      <header class="app-header">
+        <button type="button" class="back-btn" onclick="App.goBack()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        </button>
+        <h1 class="header-title">Product Comparison</h1>
+        <button type="button" class="icon-plain-btn" title="Refresh Scan List" onclick="Compare.loadAvailableScans()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        </button>
+      </header>
+
+      <div class="screen-body">
+        <!-- Product Add / Selector Card -->
+        <div class="card-panel compare-selector-card">
+          <div class="panel-title-sm">Add Products to Compare (2 or more)</div>
+          <div class="compare-add-controls">
+            <select id="compare-scan-select">
+              <option value="">Select from scanned products...</option>
+            </select>
+            <button type="button" class="btn-green-sm" onclick="Compare.addSelectedScan()">+ Add</button>
+          </div>
+          <div class="compare-extra-inputs">
+            <div class="inline-barcode-add">
+              <input type="text" id="compare-barcode-input" placeholder="Barcode lookup..." inputmode="numeric" />
+              <button type="button" class="btn-outline-sm" onclick="Compare.addByBarcode()">Lookup</button>
+            </div>
+            <button type="button" class="btn-outline-sm" onclick="App.navigate('scan')">+ Upload New Packet</button>
+          </div>
+          <div id="compare-selected-chips" class="selected-chips-row"></div>
+          <button type="button" class="btn-primary-pill full-w" id="run-compare-btn" onclick="Compare.runComparison()">
+            Compare Selected Products
+          </button>
+        </div>
+
+        <!-- Comparison Results Container -->
+        <div id="compare-results-container"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN: INGREDIENT INSIGHTS ==================== -->
+    <section id="screen-ingredients" class="screen">
+      <header class="app-header">
+        <button type="button" class="back-btn" onclick="App.goBack()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        </button>
+        <div class="header-title-stack">
+          <h1 class="header-title">Ingredient Insights</h1>
+          <span class="header-sub">Additives, INS codes &amp; consumer guide</span>
+        </div>
+        <div class="header-shield-sm">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V5l-8-3z" fill="#169B47"/><path d="M9 13c0-3 2.5-4.8 6.2-4.8 0 3.6-1.8 6.4-4.8 6.8-.9-.7-1.4-1.3-1.4-2z" fill="#fff"/></svg>
+        </div>
+      </header>
+      <div id="ingredients-content" class="screen-body"></div>
+    </section>
+
+    <!-- ==================== SCREEN: HEALTH ISSUES & RISKS ==================== -->
+    <section id="screen-health-risks" class="screen">
+      <header class="app-header">
+        <button type="button" class="back-btn" onclick="App.goBack()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        </button>
+        <div class="header-title-stack">
+          <h1 class="header-title">Health Issues &amp; Risks</h1>
+          <span class="header-sub">Label-based consumer considerations</span>
+        </div>
+        <div class="header-shield-sm">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V5l-8-3z" fill="#169B47"/><path d="M9 13c0-3 2.5-4.8 6.2-4.8 0 3.6-1.8 6.4-4.8 6.8-.9-.7-1.4-1.3-1.4-2z" fill="#fff"/></svg>
+        </div>
+      </header>
+      <div id="health-risks-content" class="screen-body"></div>
+    </section>
+
+    <!-- ==================== SCREEN 7: MY DASHBOARD ==================== -->
+    <section id="screen-dashboard" class="screen">
+      <header class="app-header">
+        <div class="header-title-left">
+          <span class="dash-shield-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 5v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V5l-8-3z"/><circle cx="12" cy="11" r="2.5"/></svg>
+          </span>
+          <h1 class="header-title">My Dashboard</h1>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="dash-admin-btn" class="btn-outline-sm hidden" onclick="App.navigate('admin')">Admin</button>
+          <button type="button" id="dash-auth-action-btn" class="avatar-btn" onclick="Dashboard.handleAuthButton()" title="Account">
+            <span id="dash-avatar-initials">?</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="screen-body">
+        <!-- Welcome Banner -->
+        <div class="welcome-banner">
+          <div>
+            <h2 id="dash-welcome-name">Welcome to FoodShield!</h2>
+            <p>Eat Smart. Stay Healthy.</p>
+          </div>
+          <div class="welcome-shield-circle">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V5l-8-3z" stroke="#FFFFFF" stroke-width="1.8" fill="rgba(255,255,255,0.16)"/><path d="M9 12.5c0-2.5 2-4 5.2-4 0 3-1.4 5.2-3.9 5.5-.8-.5-1.3-1-1.3-1.5z" fill="#FFFFFF"/></svg>
+          </div>
+        </div>
+
+        <div id="dash-guest-notice" class="guest-banner hidden">
+          <span>Sign in to save your scan history, product comparisons, and personal food-safety insights.</span>
+          <button type="button" class="btn-green-sm" onclick="App.navigate('auth')">Login / Sign Up</button>
+        </div>
+
+        <!-- Daily Motivational Quote -->
+        <div class="quote-banner-card" id="dash-quote-card">
+          <div class="quote-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.4l-6.3 4.4L8 13.6 2 9.2h7.6z"/></svg>
+          </div>
+          <div class="quote-text-wrap">
+            <span class="quote-kicker">Daily Wellness Inspiration</span>
+            <p id="dash-motivational-quote">"Your health is your greatest wealth."</p>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="section-header">
+          <h2>Quick Actions</h2>
+        </div>
+        <div class="quick-actions-row">
+          <button type="button" class="qa-card pastel-mint" onclick="App.navigate('scan')">
+            <div class="qa-icon teal-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+            <span>Scan Product</span>
+          </button>
+          <button type="button" class="qa-card pastel-lavender" onclick="App.navigate('compare')">
+            <div class="qa-icon purple-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M3 14l2-7 2 7a2 2 0 0 1-4 0z"/><path d="M17 14l2-7 2 7a2 2 0 0 1-4 0z"/></svg></div>
+            <span>Compare Products</span>
+          </button>
+          <button type="button" class="qa-card pastel-yellow" onclick="App.navigate('ingredients')">
+            <div class="qa-icon amber-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
+            <span>Ingredient Insights</span>
+          </button>
+          <button type="button" class="qa-card pastel-green" onclick="App.navigate('health-risks')">
+            <div class="qa-icon green-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <span>Health Risks</span>
+          </button>
+        </div>
+
+        <!-- Your Activity -->
+        <div class="section-header" style="margin-top: 14px;">
+          <h2>Your Activity</h2>
+          <button type="button" class="link-btn" onclick="Dashboard.toggleFullActivity()">View All &gt;</button>
+        </div>
+        <div class="activity-stats-2">
+          <div class="stat-pill-card stat-blue">
+            <div class="stat-num" id="stat-scans-count">0</div>
+            <div class="stat-label">Total Scans</div>
+          </div>
+          <div class="stat-pill-card stat-green">
+            <div class="stat-num" id="stat-comparisons-count">0</div>
+            <div class="stat-label">Comparisons</div>
+          </div>
+        </div>
+
+        <!-- Daily Hydration Tracker -->
+        <div class="section-header" style="margin-top: 16px;">
+          <h2>Daily Hydration Tracker</h2>
+          <span class="area-badge" id="hydration-date-badge">Today</span>
+        </div>
+        <div class="card-panel hydration-card">
+          <div class="hydration-top-stats">
+            <div>
+              <span class="hyd-lbl">Consumed</span>
+              <strong id="hydration-consumed-text">0 ml</strong>
+            </div>
+            <div>
+              <span class="hyd-lbl">Daily Goal</span>
+              <strong id="hydration-goal-text">2000 ml (2.0 L)</strong>
+            </div>
+            <div>
+              <span class="hyd-lbl">Remaining</span>
+              <strong id="hydration-remaining-text">2000 ml</strong>
+            </div>
+          </div>
+          <div class="hydration-progress-track">
+            <div class="hydration-progress-fill" id="hydration-progress-bar" style="width: 0%;"></div>
+          </div>
+          <div class="hydration-pct-row">
+            <span id="hydration-pct-label">0% of daily goal</span>
+          </div>
+          <div class="hydration-controls-row">
+            <input type="number" id="hydration-add-ml" value="250" min="50" max="2000" step="50" aria-label="Water amount in ml" />
+            <button type="button" class="btn-green-sm" onclick="Dashboard.addWater()">+ Add Water</button>
+            <button type="button" class="btn-outline-sm" onclick="Dashboard.addWater(500)">+500 ml</button>
+          </div>
+          <div class="hydration-goal-edit">
+            <label for="hydration-target-input">Adjust Target (ml):</label>
+            <input type="number" id="hydration-target-input" value="2000" min="500" max="6000" step="100" />
+            <button type="button" class="btn-outline-sm" onclick="Dashboard.updateHydrationTarget()">Save Goal</button>
+          </div>
+        </div>
+
+        <!-- Daily Healthy Habits -->
+        <div class="section-header" style="margin-top: 16px;">
+          <h2>Daily Healthy Habits</h2>
+          <span class="area-badge" id="habits-done-badge">0 / 10</span>
+        </div>
+        <div class="card-panel">
+          <div id="daily-habits-list" class="habits-list"></div>
+        </div>
+
+        <!-- Daily Reminder Settings -->
+        <div class="section-header" style="margin-top: 16px;">
+          <h2>Daily Reminders</h2>
+        </div>
+        <div class="card-panel reminders-card">
+          <div id="daily-reminders-controls"></div>
+        </div>
+
+        <!-- Detailed Activity Lists -->
+        <div id="dash-activity-lists" class="dash-lists-wrap">
+          <div class="dash-subtabs">
+            <button type="button" class="subtab active" onclick="Dashboard.switchTab('scans', this)">Recent Scans</button>
+            <button type="button" class="subtab" onclick="Dashboard.switchTab('comparisons', this)">Comparisons</button>
+          </div>
+          <div id="dash-tab-content"></div>
+        </div>
+      </div>
+
+      <!-- Alexva Floating Chatbot (Dashboard Only) -->
+      <button
+        type="button"
+        id="alexva-speech-bubble"
+        class="alexva-speech-bubble"
+        onclick="Alexva.open()"
+        aria-live="polite"
+      >Need a healthy recipe?</button>
+
+      <button
+        type="button"
+        id="alexva-fab"
+        class="alexva-fab"
+        onclick="Alexva.toggle()"
+        aria-label="Open Alexva — Your food safety buddy"
+        title="Chat with Alexva — Your food safety buddy"
+      >
+        <span id="alexva-fab-avatar" class="alexva-orb-slot"></span>
+      </button>
+
+      <div id="alexva-drawer" class="alexva-drawer hidden" role="dialog" aria-label="Alexva — Your food safety buddy">
+        <div class="alexva-header">
+          <div class="alexva-title-row">
+            <span id="alexva-header-avatar" class="alexva-orb-slot alexva-orb-slot-sm"></span>
+            <div>
+              <h3>Alexva</h3>
+              <small>Your food safety buddy</small>
+            </div>
+          </div>
+          <div class="alexva-head-btns">
+            <button type="button" class="alexva-clear-btn" onclick="Alexva.clearChat()" title="Clear chat">Clear</button>
+            <button type="button" class="alexva-close-btn" onclick="Alexva.close()" aria-label="Close Alexva" title="Close">&times;</button>
+          </div>
+        </div>
+        <div class="alexva-disclaimer">Alexva gives general info, not medical advice.</div>
+        <div id="alexva-messages" class="alexva-messages"></div>
+        <div id="alexva-suggestions" class="alexva-suggestions"></div>
+        <form class="alexva-input-bar" onsubmit="Alexva.sendMessage(event)">
+          <input type="text" id="alexva-input" placeholder="Ask Alexva about food, labels, or health..." autocomplete="off" />
+          <button type="submit" class="btn-green-sm" id="alexva-send-btn">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN & ANALYTICS VIEW ==================== -->
+    <section id="screen-admin" class="screen">
+      <header class="app-header">
+        <button type="button" class="back-btn" onclick="App.navigate('dashboard')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        </button>
+        <h1 class="header-title">Admin Analytics &amp; Review</h1>
+        <button type="button" class="icon-plain-btn" onclick="Dashboard.loadAdminPanel()" title="Refresh">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        </button>
+      </header>
+      <div id="admin-content" class="screen-body"></div>
+    </section>
+
+    <!-- ==================== SCREEN 8: LOGIN & SIGNUP ==================== -->
+    <section id="screen-auth" class="screen auth-screen">
+      <img src="/static/img/login_botanical.png" alt="" class="auth-botanical-bg" onerror="this.style.display='none'" />
+      <div class="auth-card-inner">
+        <button type="button" class="auth-close-back" onclick="App.navigate('home')" title="Continue to Home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        </button>
+
+        <div class="auth-logo-block">
+          <div class="auth-shield-logo">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M24 4L7 11V23C7 34 14.2 43 24 45.5C33.8 43 41 34 41 23V11L24 4Z" fill="#169B47"/>
+              <path d="M16.5 25C16.5 18.8 22 15 30 15C30 22.8 26 28.8 19.2 29.8C17.6 28 16.5 26.6 16.5 25Z" fill="#FFFFFF"/>
+              <path d="M17.2 29.2C20.5 25.5 24 22.4 27.2 19.5" stroke="#169B47" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="auth-brand-name">FoodShield AI</div>
+          <div class="auth-brand-tag">Eat Safe. Live Healthy.</div>
+        </div>
+
+        <h2 id="auth-heading">Welcome Back!</h2>
+        <p id="auth-subheading" class="auth-sub">Sign in to continue your journey</p>
+
+        <form id="auth-form" onsubmit="App.submitAuth(event)">
+          <div id="auth-name-group" class="auth-input-wrap hidden">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input type="text" id="auth-fullname" placeholder="Full Name" autocomplete="name" />
+          </div>
+
+          <div class="auth-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <input type="email" id="auth-email" placeholder="Email Address" autocomplete="email" required />
+          </div>
+
+          <div class="auth-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="auth-password" placeholder="Password" autocomplete="current-password" required />
+            <button type="button" class="eye-toggle" onclick="App.togglePasswordVisibility()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+
+          <div id="auth-error-msg" class="auth-error hidden"></div>
+
+          <button type="submit" id="auth-submit-btn" class="btn-primary-pill full-w auth-main-btn">Login</button>
+        </form>
+
+        <div class="auth-or-row"><span>or continue as</span></div>
+        <div class="auth-alt-actions">
+          <button type="button" class="auth-alt-btn" onclick="App.navigate('home')">Guest Explorer</button>
+        </div>
+
+        <div class="auth-switch-text">
+          <span id="auth-switch-prompt">Don't have an account?</span>
+          <button type="button" id="auth-switch-btn" onclick="App.toggleAuthMode()">Sign Up</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Primary Navigation">
+      <button type="button" class="nav-item active" data-screen="home" onclick="App.navigate('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="nav-item" data-screen="scan" onclick="App.navigate('scan')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+        <span>Scan</span>
+      </button>
+      <button type="button" class="nav-item" data-screen="compare" onclick="App.navigate('compare')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M3 14l2-7 2 7a2 2 0 0 1-4 0z"/><path d="M17 14l2-7 2 7a2 2 0 0 1-4 0z"/></svg>
+        <span>Compare</span>
+      </button>
+      <button type="button" class="nav-item" data-screen="ingredients" onclick="App.navigate('ingredients')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        <span>Insights</span>
+      </button>
+      <button type="button" class="nav-item" data-screen="health-risks" onclick="App.navigate('health-risks')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span>Risks</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Alerts & Notifications Modal -->
+  <div id="alerts-modal" class="modal-overlay hidden" onclick="if(event.target===this) Notifications.close()">
+    <div class="modal-sheet notif-sheet">
+      <div class="modal-head">
+        <h3>Notifications &amp; Alerts</h3>
+        <button type="button" class="close-x" onclick="Notifications.close()">&times;</button>
+      </div>
+      <div id="alerts-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay hidden">
+    <div class="loader-card">
+      <div class="spinner"></div>
+      <div id="loading-text">Processing packet with OpenCV &amp; OCR...</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/@zxing/browser@0.1.5/umd/index.min.js"></script>
+
+  <script src="/static/js/constants.js"></script>
+  <script src="/static/js/app.js?v=20261213r4"></script>
+  <script src="/static/js/store.js"></script>
+  <script src="/static/js/notifications.js"></script>
+  <script src="/static/js/home.js"></script>
+  <script src="/static/js/recipes.js?v=20261213r5"></script>
+  <script src="/static/js/alexva.js?v=20261213r5"></script>
+  <script src="/static/js/scanner.js"></script>
+  <script src="/static/js/analysis.js"></script>
+  <script src="/static/js/insights.js"></script>
+  <script src="/static/js/compare.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

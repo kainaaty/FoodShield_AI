@@ -1,0 +1,196 @@
+{
+  "project": {
+    "name": "FoodShield AI",
+    "tagline": "Eat Safe. Live Healthy.",
+    "summary": "FoodShield AI is a smart packaged-food companion built with Python Flask, OpenCV, Pillow, PaddleOCR, Tesseract OCR, Scikit-learn, SQLite, and Chart.js. It scans food labels and barcodes, rates nutritional balance from 1 to 5 stars, explains ingredients and INS/E-numbers, flags health risks, compares products side-by-side, and supports daily hydration and healthy habits.",
+    "navigation": "Use the top navigation bar (on desktop) or the bottom navigation bar (on mobile): Home, Scan (Scanner), Compare, Insights (Ingredient Insights), Risks (Health Risks), and Dashboard (My Dashboard). Sign in via Login / Sign Up on Home or Dashboard.",
+    "tech_stack": [
+      "Backend: Python & Flask with SQLite database",
+      "OCR & Image Processing: OpenCV, Pillow, PaddleOCR (primary), Tesseract OCR (fallback)",
+      "AI/ML & Data: Explainable threshold rules, Scikit-learn TF-IDF classifier, Pandas",
+      "Frontend: HTML, CSS, JavaScript, Chart.js charts, ZXing barcode scanner + Open Food Facts API"
+    ]
+  },
+  "pages": [
+    {
+      "id": "home",
+      "name": "Home",
+      "keywords": ["home", "main page", "bell", "notifications", "alerts", "your activity", "food safety insights", "recent scans"],
+      "description": "Your starting hub showing quick Scan Product access, the Notifications bell (hydration reminders, daily healthy tips, and high-risk scan alerts), Your Activity stats (Total Scans, Average Rating, Comparisons), Food Safety Insights trends, and tabs for your 5 latest Recent Scans and Comparisons."
+    },
+    {
+      "id": "scan",
+      "name": "Product Scanner",
+      "keywords": ["scan", "scanner", "ocr", "upload", "front", "back", "barcode", "camera", "packet", "photo", "image"],
+      "description": "Upload crisp Front and Back packet images (JPG, JPEG, PNG, or WEBP) or enter/scan a product barcode using Open Food Facts lookup, then tap Analyse Uploaded Packet(s) to extract nutrition facts, ingredients, additives, allergens, dates, batch number, and FSSAI details."
+    },
+    {
+      "id": "analysis",
+      "name": "Analysis Result",
+      "keywords": ["analysis", "result", "star rating", "stars", "rating", "calories", "sugar", "sodium", "fat", "missing info"],
+      "description": "Displays the 1 to 5 Star FoodShield Rating, calories, sugar, sodium, fat, protein, fibre, positive observations, nutritional concerns, allergen warnings, and missing label details, with buttons to open Ingredient Insights, Health Issues & Risks, or Product Comparison."
+    },
+    {
+      "id": "compare",
+      "name": "Product Comparison",
+      "keywords": ["compare", "comparison", "side by side", "side-by-side", "chart", "better product", "healthier product", "winner"],
+      "description": "Compare 2 or more scanned products or barcode lookups side-by-side across star rating, calories, sugar, sodium, total/saturated fat, protein, fibre, additives, and allergens using colour-coded indicators, a Chart.js comparison chart, and a clear better-overall-profile summary."
+    },
+    {
+      "id": "ingredients",
+      "name": "Ingredient Insights",
+      "keywords": ["ingredient insights", "insights", "ins", "ins code", "e-number", "emulsifier", "preservative", "additive", "msg", "flavour", "colour"],
+      "description": "Breaks down each detected ingredient and additive (including INS codes like INS 471 emulsifiers, INS 500 raising agents, INS 211 preservatives, INS 621 MSG) with plain-English notes on what it is, why food makers use it, and possible sensitivities."
+    },
+    {
+      "id": "health-risks",
+      "name": "Health Issues & Risks",
+      "keywords": ["health risks", "health issues", "risks", "side effects", "blood pressure", "weight gain", "digestive", "allergy", "medical"],
+      "description": "Highlights evidence-based label considerations linked to the scanned product's nutrition and ingredients—such as high sugar/calorie weight considerations, high sodium/blood pressure checks, digestive sensitivities, and allergen alerts—as general consumer information, not medical diagnoses."
+    },
+    {
+      "id": "dashboard",
+      "name": "My Dashboard",
+      "keywords": ["dashboard", "my dashboard", "hydration", "water tracker", "habits", "healthy habits", "reminders", "daily motivation", "quote"],
+      "description": "Shows your personalised welcome banner, quick actions, Total Scans and Comparisons counts, a Daily Wellness Inspiration quote, the Daily Hydration Tracker (adjustable daily ml target with + Add Water and daily history), 10 interactive Daily Healthy Habits checklists, Reminder settings, and your friendly assistant Alexva."
+    },
+    {
+      "id": "auth",
+      "name": "Login & Sign Up",
+      "keywords": ["login", "signup", "sign up", "account", "register", "password", "logout", "profile"],
+      "description": "Create an account or sign in to save your scan history, product comparisons, daily water intake logs, and healthy habit check-ins securely in SQLite with hashed passwords and session cookies."
+    },
+    {
+      "id": "admin",
+      "name": "Admin Analytics",
+      "keywords": ["admin", "analytics", "admin panel", "admin account"],
+      "description": "Role-protected analytics view for administrators showing total scans, top product categories, frequently flagged additives/allergens, and usage trends."
+    }
+  ],
+  "faqs": [
+    {
+      "keywords": ["how to use", "getting started", "start", "guide", "how does it work", "workflow"],
+      "question": "How do I use FoodShield AI?",
+      "answer": "1. Open **Scanner** and upload front + back packet photos (or type/scan a barcode).\n2. Tap **Analyse Uploaded Packet(s)** to view your 1–5 Star Rating and nutrition checks.\n3. Tap **Ingredient Insights** or **Health Risks** for additive and wellness explanations.\n4. Use **Compare** to compare snacks side-by-side, and track daily water & habits on **My Dashboard**."
+    },
+    {
+      "keywords": ["star rating", "stars", "score", "calculated", "5 stars", "certification"],
+      "question": "How is the FoodShield 1–5 Star Rating calculated?",
+      "answer": "Ratings are calculated transparently from extracted nutrition and ingredient data (sugar, sodium, saturated/trans fat, calories, protein, fibre, and additives). If essential nutrition info is missing, FoodShield marks it clearly instead of guessing. It is an educational consumer guide, not an official medical certification."
+    },
+    {
+      "keywords": ["blurry", "unreadable", "back label", "not visible", "missing", "edit"],
+      "question": "What if my food label image is blurry or missing nutrition facts?",
+      "answer": "OpenCV checks image sharpness automatically. If a photo is blurry, FoodShield asks you to retake or upload a clearer photo. If only the front pack is uploaded, it asks for the back nutrition/ingredients label—and you can manually edit any extracted field on the Analysis screen."
+    },
+    {
+      "keywords": ["barcode", "open food facts", "not found", "manual"],
+      "question": "How does barcode scanning work?",
+      "answer": "You can scan a barcode with your camera or type the digits manually on the Scanner or Compare page. FoodShield looks up real product details via Open Food Facts and local registry data; if a barcode is not found, you can immediately upload front and back packet photos instead."
+    },
+    {
+      "keywords": ["formats", "file type", "jpg", "png", "webp", "ocr", "paddleocr", "tesseract"],
+      "question": "Which image formats and OCR engines are supported?",
+      "answer": "Product Scanner accepts JPG, JPEG, PNG, and WEBP packet photos (front and back, up to 16 MB). Images are enhanced with OpenCV + Pillow and read using PaddleOCR with Tesseract OCR fallback."
+    },
+    {
+      "keywords": ["guest", "without login", "privacy", "data stored", "my data", "account needed"],
+      "question": "Can I use FoodShield AI without logging in?",
+      "answer": "Yes! You can scan products, view insights, compare items, and track hydration in guest mode using local storage. Creating an account lets you sync scans, comparisons, hydration logs, and healthy habits to the backend database."
+    }
+  ],
+  "diet_recommendations": {
+    "medical_note": "For medical conditions, please consult a doctor or dietitian.",
+    "juices": [
+      {
+        "name": "Carrot-beetroot juice",
+        "benefit": "supports blood health and natural skin glow",
+        "goals": ["glowing_skin", "energy", "immunity", "diet", "general"]
+      },
+      {
+        "name": "Amla juice",
+        "benefit": "rich in vitamin C for strong immunity and hair health",
+        "goals": ["immunity", "glowing_skin", "hair", "diet", "general"]
+      },
+      {
+        "name": "Orange juice",
+        "benefit": "bursting with fresh Vitamin C for daily immunity",
+        "goals": ["immunity", "energy", "glowing_skin", "diet"]
+      },
+      {
+        "name": "Spinach-apple juice",
+        "benefit": "combines plant iron and natural energy without heaviness",
+        "goals": ["energy", "immunity", "weight_loss", "diet", "general"]
+      },
+      {
+        "name": "Lemon-mint water",
+        "benefit": "gentle morning support for digestion and light detox",
+        "goals": ["digestion", "weight_loss", "hydration", "diet", "general"]
+      },
+      {
+        "name": "Cucumber-mint juice",
+        "benefit": "cooling, super low-calorie hydration",
+        "goals": ["hydration", "weight_loss", "digestion", "glowing_skin"]
+      },
+      {
+        "name": "Pomegranate juice",
+        "benefit": "antioxidant-rich support for heart health and stamina",
+        "goals": ["heart", "energy", "glowing_skin", "immunity"]
+      },
+      {
+        "name": "Watermelon juice",
+        "benefit": "refreshing hydration and electrolytes with light calories",
+        "goals": ["hydration", "weight_loss", "energy", "glowing_skin"]
+      }
+    ],
+    "salads": [
+      {
+        "name": "Cucumber-tomato-onion salad",
+        "benefit": "crisp hydration with very low calories",
+        "goals": ["hydration", "weight_loss", "digestion", "diet", "general"]
+      },
+      {
+        "name": "Sprouts salad",
+        "benefit": "high plant protein and light fibre for digestion",
+        "goals": ["digestion", "weight_loss", "energy", "diet", "general"]
+      },
+      {
+        "name": "Fruit salad",
+        "benefit": "natural vitamins, antioxidants, and clean energy",
+        "goals": ["energy", "immunity", "glowing_skin", "diet"]
+      },
+      {
+        "name": "Beetroot-carrot salad",
+        "benefit": "boosts iron, dietary fibre, and fresh skin radiance",
+        "goals": ["glowing_skin", "digestion", "immunity", "weight_loss"]
+      },
+      {
+        "name": "Greek/chickpea salad",
+        "benefit": "satisfying protein and fibre that keeps you full longer",
+        "goals": ["weight_loss", "energy", "heart", "diet", "general"]
+      },
+      {
+        "name": "Green leafy salad",
+        "benefit": "packed with filling fibre for easy weight management",
+        "goals": ["weight_loss", "digestion", "glowing_skin", "heart", "diet", "general"]
+      }
+    ]
+  },
+  "motivation_messages": [
+    "You're doing great, small steps lead to big results!",
+    "Fresh food, fresh mood. You've got this!",
+    "Every healthy meal is a win!",
+    "Proud of you for choosing better today!",
+    "Small healthy steps every day make a big change!",
+    "You're stronger than your cravings!",
+    "Progress beats perfection every single day!",
+    "One mindful bite at a time builds lasting habits!",
+    "Keep sipping water — your body loves it!",
+    "Even a 10-minute walk or a glass of water is a real victory!",
+    "Your energy tomorrow thanks the kind choices you make today!",
+    "Be gentle with yourself — consistency matters far more than being strict!",
+    "A colourful plate and deep breath can turn any day around!",
+    "You showed up for your health today, and that matters!",
+    "Well done checking food labels and staying curious about what you eat!"
+  ]
+}
